@@ -4,129 +4,512 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jarvis</title>
+    <title>VIKASIT AI — Personal Assistant</title>
     <link rel="shortcut icon" href="assets/img/logo.ico" type="image/x-icon">
-   <!-- Bootsrap -->
+
+    <!-- Bootstrap & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="assets/vendor/textillate/animate.css">
+    <link rel="stylesheet" href="style.css">
 
-    <!-- Bootsrap icons-->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    
-
-        <!-- Particle js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"
         type="text/javascript"></script>
-      
-          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-
-        <!--textillate-->
-        <link rel="stylesheet" href="assets/vendor/textillate/animate.css">
-
-        <link rel="stylesheet" href="style.css">
-        
-  
 </head>
-<body>
 
-         <div class="container">
+<body data-state="init">
 
-         <section id="Oval" class="mb-4"  >.....
-          </section>
-          
-          <section id="SiriWave" calss="mb-4" hidden>....
-          <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                   <div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
-                    <div class="">
-                        <p class="text-start text-light mb-4 siri-message">HELLO I AM SIRI WAVE</p>
-                    <div id="siri-container"></div>
+    <!-- Ambient Background Glow -->
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <div class="hud-grid"></div>
+    </div>
 
+    <!-- Top Professional HUD Bar -->
+    <header class="hud-topbar">
+        <div class="hud-brand">
+            <span class="brand-dot"></span>
+            <span class="brand-title">VIKASIT <span class="brand-sub">AI</span></span>
+            <span id="AppStatePill" class="state-pill">
+                <span class="state-pulse"></span>
+                <span id="AppStateLabel">Initializing</span>
+            </span>
+        </div>
+
+        <div class="hud-controls">
+            <div class="theme-switcher" role="group" aria-label="Color Theme">
+                <span class="theme-label">Theme</span>
+                <button type="button" class="theme-swatch active" data-theme="cyan" title="Cyber Cyan"
+                    style="--swatch:#00d4ff; --swatch2:#2563eb;"></button>
+                <button type="button" class="theme-swatch" data-theme="cobalt" title="Royal Cobalt"
+                    style="--swatch:#4f46e5; --swatch2:#06b6d4;"></button>
+                <button type="button" class="theme-swatch" data-theme="emerald" title="Emerald Matrix"
+                    style="--swatch:#10b981; --swatch2:#06b6d4;"></button>
+                <button type="button" class="theme-swatch" data-theme="violet" title="Violet Nova"
+                    style="--swatch:#a855f7; --swatch2:#ec4899;"></button>
+                <button type="button" class="theme-swatch" data-theme="amber" title="Solar Amber"
+                    style="--swatch:#f59e0b; --swatch2:#ef4444;"></button>
+                <button type="button" class="theme-swatch" data-theme="crimson" title="Crimson Pulse"
+                    style="--swatch:#f43f5e; --swatch2:#fb923c;"></button>
+                <label class="theme-custom-wrap" title="Custom Accent Color">
+                    <input type="color" id="CustomThemePicker" value="#00d4ff" aria-label="Custom accent color">
+                    <i class="bi bi-palette2"></i>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-stage">
+        <!-- Section 1: Startup & Live Face Authentication -->
+        <section id="Start">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 d-flex flex-column align-items-center justify-content-center stage-center">
+                    <div class="auth-stage-wrapper">
+                        <!-- Initial SVG Loader -->
+                        <div id="Loader" class="svg-frame mb-3">
+                            <svg style="--i:0;" viewBox="0 0 450 450">
+                                <g id="big-outter">
+                                    <g id="squares">
+                                        <path d="M383.931 285.267C374.922 309.242 360.656 330.88 342.188 348.583C323.72 366.285 301.522 379.599 277.234 387.541L277 386.821C301.181 378.915 323.28 365.659 341.667 348.035C360.053 330.411 374.255 308.869 383.225 285L383.931 285.267Z"
+                                            stroke="currentColor" stroke-width="6" stroke-linecap="square" stroke-dasharray="1 15" />
+                                    </g>
+                                    <g id="bottom-dots">
+                                        <path d="M368.63 350.215C350.6 370.742 328.367 387.15 303.437 398.328C278.508 409.505 251.466 415.189 224.146 414.995C196.827 414.801 169.868 408.733 145.1 397.202C120.332 385.672 98.3341 368.949 80.5984 348.168"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-dasharray="1 15" />
+                                        <path d="M345.779 148.085C360.806 171.738 368.526 199.298 367.972 227.315C367.419 255.333 358.616 282.566 342.666 305.607"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 15" />
+                                    </g>
+                                    <g id="top-dots">
+                                        <path d="M92.4362 117.897C75.3686 139.201 63.6658 164.291 58.3117 191.059C52.9576 217.826 54.1089 245.488 61.6686 271.718"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 15" />
+                                    </g>
+                                </g>
+                                <circle cx="228.5" cy="224.5" r="202" stroke="currentColor" stroke-opacity="0.45" />
+                            </svg>
+
+                            <svg style="--i:1;" viewBox="0 0 450 450">
+                                <g id="big-centro">
+                                    <circle cx="227.5" cy="224.5" r="158" stroke="currentColor" stroke-opacity="0.6" />
+                                    <circle cx="227.5" cy="224.5" r="150" stroke="currentColor" stroke-dasharray="8 14" />
+                                </g>
+                            </svg>
+
+                            <svg style="--i:3;" viewBox="0 0 450 450">
+                                <g id="outter-center">
+                                    <circle cx="227.5" cy="224.5" r="118" stroke="currentColor" stroke-width="2" stroke-dasharray="28 16" />
+                                </g>
+                            </svg>
+
+                            <svg style="--i:5;" viewBox="0 0 450 450">
+                                <g id="center">
+                                    <circle cx="225.5" cy="224.5" r="76" stroke="currentColor" stroke-width="3" stroke-dasharray="4 10" />
+                                    <circle cx="225.5" cy="224.5" r="16" stroke="currentColor" stroke-width="2" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Live Webcam Biometric Face Auth Card -->
+                        <div id="FaceAuth" class="face-auth-card mb-3" hidden>
+                            <div class="face-scanner-ring" id="FaceScannerRing">
+                                <div class="scanner-sweep"></div>
+                                <img id="FaceCamFeed" src="" alt="Live Face Scanner" hidden>
+                                <div id="FaceCamPlaceholder" class="face-placeholder">
+                                    <i class="bi bi-person-bounding-box"></i>
+                                    <span>Starting Camera...</span>
+                                </div>
+                            </div>
+                            <div class="face-auth-meta mt-3">
+                                <span id="FaceAuthBadge" class="face-badge scanning">
+                                    <i class="bi bi-shield-lock me-1"></i> Initializing Face Scanner...
+                                </span>
+                                <div id="FaceAuthActions" class="mt-2" hidden>
+                                    <button id="RetryFaceAuthBtn" type="button" class="btn btn-sm btn-hud-outline">
+                                        <i class="bi bi-arrow-clockwise me-1"></i> Retry Face Auth
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Face Auth Success -->
+                        <div id="FaceAuthSuccess" class="auth-feedback-card mb-3" hidden>
+                            <div class="auth-check-ring">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div id="VerifiedUserLabel" class="verified-user-text mt-3">Identity Verified</div>
+                        </div>
+
+                        <!-- Greeting Animation -->
+                        <div id="HelloGreet" class="auth-feedback-card mb-3" hidden>
+                            <div class="auth-greet-ring">
+                                <i class="bi bi-stars"></i>
+                            </div>
+                            <div class="verified-user-text mt-3">Welcome Back</div>
+                        </div>
                     </div>
-                    
-                   </div>
+
+                    <div class="d-flex justify-content-center align-items-center mt-2">
+                        <h2 id="WishMessage" class="text-center hud-status-heading">Initializing...</h2>
+                    </div>
                 </div>
             </div>
-          </div>
-           </section>
-       </div>
+        </section>
 
-            <div class="row">
-                <div class="col-md-1"></div>
-                <div class="col-md-10">
-                    <div class="d-flex justify-content-center align-items-center" style="height:80vh">
+        <!-- Section 2: Main Interactive Assistant Orb -->
+        <section id="Oval" class="mb-4" hidden>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="d-flex justify-content-center align-items-center orb-stage">
+                        <canvas id="canvasOne" width="700" height="420"></canvas>
 
-                        <canvas id="canvasOne" width="700" height="420" style="position: absolute;"></canvas>
-                             
-                          <div id="jarvisHood">
-
+                        <div id="JarvisHood" title="Click to activate voice command">
                             <div class="square">
                                 <span class="circle"></span>
                                 <span class="circle"></span>
                                 <span class="circle"></span>
                             </div>
-
-                          </div>
-
-                    </div>
-
-                    <h5 class="text-light text text-center">Ask me anything</h5>
-
-
-                    <div class="col-md-12 mt-1 pt-1">
-                        <div class="text-center">
-                            <div id="TextInput" class="d-flex">
-
-                                <input type="text" class="input-field" name="chatbox" id="chatbox" placeholder="type here.....">
-                                <button id="MicBtn" class="glow-on-hover"><i class="bi bi-mic"></i></button>
-                                <button id="ChatBtn" class="glow-on-hover"><i class="bi bi-chat-dots"></i></button>
-                                <button id="SettingsBtn" class="glow-on-hover"><i class="bi bi-gear"></i></button>
+                            <div class="orb-core-label">
+                                <i class="bi bi-soundwave"></i>
                             </div>
                         </div>
                     </div>
 
+                    <div class="text-center mb-3">
+                        <h5 id="MainPromptSubtitle" class="hud-subtitle">Ask me anything — speak or type below</h5>
+                    </div>
+
+                    <!-- Interactive Quick Action Chips -->
+                    <div class="quick-chips mb-3" id="QuickChips">
+                        <button type="button" class="chip-btn" data-cmd="what is the time">
+                            <i class="bi bi-clock"></i> Time &amp; Date
+                        </button>
+                        <button type="button" class="chip-btn" data-cmd="what is my location">
+                            <i class="bi bi-geo-alt"></i> My Location
+                        </button>
+                        <button type="button" class="chip-btn" data-cmd="open google">
+                            <i class="bi bi-globe"></i> Open Google
+                        </button>
+                        <button type="button" class="chip-btn" data-cmd="open youtube">
+                            <i class="bi bi-youtube"></i> Open YouTube
+                        </button>
+                    </div>
+
+                    <!-- Command Input Bar -->
+                    <div class="col-md-12">
+                        <div id="TextInput" class="d-flex align-items-center">
+                            <input type="text" class="input-field" name="chatbox" id="chatbox"
+                                placeholder="Type a command or ask Vikasit AI anything... (Win+J for voice)">
+                            <button id="SendBtn" class="glow-on-hover" title="Send" hidden>
+                                <i class="bi bi-send-fill"></i>
+                            </button>
+                            <button id="MicBtn" class="glow-on-hover" title="Voice Command (Win+J)">
+                                <i class="bi bi-mic-fill"></i>
+                            </button>
+                            <button id="ChatBtn" class="glow-on-hover" title="Conversation History"
+                                data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling"
+                                aria-controls="offcanvasScrolling">
+                                <i class="bi bi-chat-dots-fill"></i>
+                            </button>
+                            <button id="SettingsBtn" class="glow-on-hover" title="Settings"
+                                data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                <i class="bi bi-gear-fill"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="col-md-1"></div>
             </div>
-            
+        </section>
 
-         </section>
+        <!-- Section 3: Active Voice / SiriWave Feedback -->
+        <section id="SiriWave" class="mb-4" hidden>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="d-flex flex-column justify-content-center align-items-center siri-stage">
+                            <div class="siri-card">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="siri-badge"><i class="bi bi-activity me-1"></i> Active Session</span>
+                                    <button id="BackToOrbBtn" type="button" class="btn btn-sm btn-hud-outline">
+                                        <i class="bi bi-x-lg me-1"></i> Hide
+                                    </button>
+                                </div>
+                                <p id="SiriStatusText" class="text-center siri-message-text mb-4">Listening...</p>
+                                <div id="siri-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 
-           <!--Jquery  -->
-   	 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <!-- Chat History Drawer -->
+    <div class="offcanvas offcanvas-start chat-canvas" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+        id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title text-white" id="offcanvasScrollingLabel">
+                <i class="bi bi-chat-square-text me-2"></i>Conversation
+            </h5>
+            <button type="button" class="btn-close btn-close-white text-reset" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div id="chat-canvas-body" class="offcanvas-body"></div>
+    </div>
 
-    
+    <!-- Modal Settings -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content glass-effect">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel" style="color: white;">
+                        <i class="bi bi-sliders me-2"></i>Assistant Settings
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <nav>
+                        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab"
+                                data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home"
+                                aria-selected="true">Personal</button>
+                            <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab"
+                                data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
+                                aria-selected="false">Commands</button>
+                            <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab"
+                                data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact"
+                                aria-selected="false">Phone Book</button>
+                        </div>
+                    </nav>
+                    <div class="tab-content" id="nav-tabContent">
+                        <!-- Tab-1: Personal -->
+                        <div class="tab-pane fade show active" id="nav-home" role="tabpanel"
+                            aria-labelledby="nav-home-tab" tabindex="0">
+                            <div class="d-flex align-items-start mt-4">
+                                <div class="nav flex-column nav-pills me-3" id="v-pills-personal-tab" role="tablist"
+                                    aria-orientation="vertical">
+                                    <button class="nav-link btn-style active" id="ProfileTab-tab" data-bs-toggle="pill"
+                                        data-bs-target="#ProfileTab" type="button" role="tab" aria-controls="ProfileTab"
+                                        aria-selected="true">Profile</button>
+                                    <button class="nav-link btn-style" id="EditProfileTab-tab" data-bs-toggle="pill"
+                                        data-bs-target="#EditProfileTab" type="button" role="tab"
+                                        aria-controls="EditProfileTab" aria-selected="false">Edit</button>
+                                </div>
+                                <div class="tab-content flex-grow-1" id="v-pills-personal-tabContent">
+                                    <div class="tab-pane fade show active" id="ProfileTab" role="tabpanel"
+                                        aria-labelledby="ProfileTab-tab">
+                                        <div class="p-4">
+                                            <p>View or update your stored personal profile details.</p>
+                                            <div class="mt-4">
+                                                <p><strong>Name: <span id="OwnerName" class="text-capitalize"></span></strong></p>
+                                                <p><strong>Designation: <span id="Designation"></span></strong></p>
+                                                <p><strong>Mobile No: <span id="MobileNo"></span></strong></p>
+                                                <p><strong>Email: <span id="Email"></span></strong></p>
+                                                <p><strong>City: <span id="City" class="text-capitalize"></span></strong></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="EditProfileTab" role="tabpanel"
+                                        aria-labelledby="EditProfileTab-tab">
+                                        <div class="p-4">
+                                            <p>Update your personal details:</p>
+                                            <div class="mb-3 mt-4">
+                                                <input type="text" class="form-control glassy-form" id="InputOwnerName"
+                                                    placeholder="Enter your name" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="text" class="form-control glassy-form" id="InputDesignation"
+                                                    placeholder="Enter designation" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="tel" class="form-control glassy-form" id="InputMobileNo"
+                                                    placeholder="Enter mobile no" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="email" class="form-control glassy-form" id="InputEmail"
+                                                    placeholder="Enter email" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="text" class="form-control glassy-form" id="InputCity"
+                                                    placeholder="Enter city" required>
+                                            </div>
+                                            <div class="text-center mt-4">
+                                                <button id="UpdateBtn" class="btn btn-glow">Save Profile</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-  
-    
-     <!-- Bootstrap -->
+                        <!-- Tab-2: Commands -->
+                        <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab"
+                            tabindex="0">
+                            <div class="d-flex align-items-start mt-4">
+                                <div class="nav flex-column nav-pills me-3" id="v-pills-cmd-tab" role="tablist"
+                                    aria-orientation="vertical">
+                                    <button class="nav-link btn-style active" id="SystemCommand-tab"
+                                        data-bs-toggle="pill" data-bs-target="#SystemCommand" type="button" role="tab"
+                                        aria-controls="SystemCommand" aria-selected="true">System</button>
+                                    <button class="nav-link btn-style" id="WebCommand-tab" data-bs-toggle="pill"
+                                        data-bs-target="#WebCommand" type="button" role="tab"
+                                        aria-controls="WebCommand" aria-selected="false">Web</button>
+                                </div>
+                                <div class="tab-content flex-grow-1" id="v-pills-cmd-tabContent">
+                                    <div class="tab-pane fade show active" id="SystemCommand" role="tabpanel"
+                                        aria-labelledby="SystemCommand-tab">
+                                        <div class="p-2">
+                                            <p>Add System App Commands</p>
+                                            <div class="d-flex gap-2 mt-2 mb-3">
+                                                <input type="text" class="form-control glassy-form" id="SysCommandKey"
+                                                    placeholder="Keyword e.g. notepad" required>
+                                                <input type="text" class="form-control glassy-form" id="SysCommandValue"
+                                                    placeholder="Path e.g. C:\Windows\notepad.exe" required>
+                                                <button id="SysCommandAddBtn" class="btn btn-glow">Add</button>
+                                            </div>
+                                            <div class="table-responsive table-scroll">
+                                                <table class="table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th scope="col" class="text-light">#</th>
+                                                            <th scope="col" class="text-light">Keyword</th>
+                                                            <th scope="col" class="text-light">Path</th>
+                                                            <th scope="col" class="text-light">Delete</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="TableData"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-pane fade" id="WebCommand" role="tabpanel"
+                                        aria-labelledby="WebCommand-tab">
+                                        <div class="p-2">
+                                            <p>Add Web Shortcuts</p>
+                                            <div class="d-flex gap-2 mt-2 mb-3">
+                                                <input type="text" class="form-control glassy-form" id="WebCommandKey"
+                                                    placeholder="Keyword e.g. google" required>
+                                                <input type="text" class="form-control glassy-form" id="WebCommandValue"
+                                                    placeholder="URL e.g. https://www.google.com" required>
+                                                <button id="WebCommandAddBtn" class="btn btn-glow">Add</button>
+                                            </div>
+                                            <div class="table-responsive table-scroll">
+                                                <table class="table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th scope="col" class="text-light">#</th>
+                                                            <th scope="col" class="text-light">Keyword</th>
+                                                            <th scope="col" class="text-light">Url</th>
+                                                            <th scope="col" class="text-light">Delete</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="WebTableData"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab-3: Phone Book -->
+                        <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
+                            tabindex="0">
+                            <div class="d-flex align-items-start mt-4">
+                                <div class="nav flex-column nav-pills me-3" id="v-pills-contact-tab" role="tablist"
+                                    aria-orientation="vertical">
+                                    <button class="nav-link btn-style active" id="Contacts-tab" data-bs-toggle="pill"
+                                        data-bs-target="#Contacts" type="button" role="tab" aria-controls="Contacts"
+                                        aria-selected="true">Contacts</button>
+                                    <button class="nav-link btn-style" id="AddContacts-tab" data-bs-toggle="pill"
+                                        data-bs-target="#AddContacts" type="button" role="tab"
+                                        aria-controls="AddContacts" aria-selected="false">Add Contacts</button>
+                                </div>
+                                <div class="tab-content flex-grow-1" id="v-pills-contact-tabContent">
+                                    <div class="tab-pane fade show active" id="Contacts" role="tabpanel"
+                                        aria-labelledby="Contacts-tab">
+                                        <div class="p-2">
+                                            <p>Your Saved Contacts</p>
+                                            <div class="table-responsive table-scroll">
+                                                <table class="table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th scope="col" class="text-light">#</th>
+                                                            <th scope="col" class="text-light">Name</th>
+                                                            <th scope="col" class="text-light">Mobile No</th>
+                                                            <th scope="col" class="text-light">Email</th>
+                                                            <th scope="col" class="text-light">Address</th>
+                                                            <th scope="col" class="text-light">Delete</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="ContactTableData"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="AddContacts" role="tabpanel"
+                                        aria-labelledby="AddContacts-tab">
+                                        <div class="p-4">
+                                            <p>Add a new contact (Name and Mobile number are required):</p>
+                                            <div class="mb-3 mt-3">
+                                                <input type="text" class="form-control glassy-form"
+                                                    id="InputContactName" placeholder="Enter name" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="tel" class="form-control glassy-form"
+                                                    id="InputContactMobileNo" placeholder="Enter mobile no" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="email" class="form-control glassy-form"
+                                                    id="InputContactEmail" placeholder="Enter email">
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="text" class="form-control glassy-form"
+                                                    id="InputContactCity" placeholder="Enter city">
+                                            </div>
+                                            <div class="text-center mt-4">
+                                                <button id="AddContactBtn" class="btn btn-glow">Add Contact</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed top-50 start-50 translate-middle p-3">
+        <div id="liveToast" class="toast text-bg-danger" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Alert</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div id="ToastMessage" class="toast-body"></div>
+        </div>
+    </div>
+
+    <!-- Single clean jQuery + Bootstrap + Plugins -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
         crossorigin="anonymous"></script>
-       <!--particle.js-->
-         
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-          <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery-ui.min.js"></script>
+    <script src="https://unpkg.com/siriwave/dist/siriwave.umd.min.js"></script>
+    <script src="assets/vendor/textillate/jquery.fittext.js"></script>
+    <script src="assets/vendor/textillate/jquery.lettering.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/textillate/0.4.0/jquery.textillate.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
-         <script src="script.js"></script>
-         <!--siri wave-->
-
-         <script src="https://unpkg.com/siriwave/dist/siriwave.umd.min.js"></script>
-
-
-     <!--  Texllate js-->
-       <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-       <script src="assets/vendor/textillate/jquery.fittext.js"></script>  
-       <script src="assets/vendor/textillate/jquery.lettering.js"></script>  
-       <script src="http://jschr.github.io/textillate/jquery.textillate.js"></script>
-
-
+    <script src="script.js"></script>
     <script src="main.js"></script>
+    <script src="controller.js"></script>
     <script src="/eel.js"></script>
-
- 
 </body>
 
 </html>

@@ -77,6 +77,15 @@ function canvasApp() {
 		b = 255;
 
 		rgbString = "rgba(" + r + "," + g + "," + b + ","; //partial string for color which will be completed by appending alpha value.
+		window.setSphereColor = function (nr, ng, nb) {
+			r = nr;
+			g = ng;
+			b = nb;
+			rgbString = "rgba(" + r + "," + g + "," + b + ",";
+		};
+		if (window.jarvisThemeRGB) {
+			window.setSphereColor(window.jarvisThemeRGB[0], window.jarvisThemeRGB[1], window.jarvisThemeRGB[2]);
+		}
 		particleAlpha = 1; //maximum alpha
 
 		displayWidth = theCanvas.width;
@@ -156,9 +165,8 @@ function canvasApp() {
 		sinAngle = Math.sin(turnAngle);
 		cosAngle = Math.cos(turnAngle);
 
-		//background fill
-		context.fillStyle = "#000000";
-		context.fillRect(0, 0, displayWidth, displayHeight);
+		//transparent background so ambient gradient shows through
+		context.clearRect(0, 0, displayWidth, displayHeight);
 
 		//update and draw particles
 		p = particleList.first;

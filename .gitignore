@@ -1,1 +1,23 @@
+# Virtual environments
+.venv/
+envjarvis/
 /envjarvis
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Local personal data & database
+contacts.csv
+jarvis.db
+device.bat
+
+# Personal face recognition photos & trained model
+engine/auth/samples/
+engine/auth/trainer/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
